@@ -1,0 +1,22 @@
+# Dependencies & build output (each reference game is a standalone Vite app)
+**/node_modules/
+**/dist/
+**/build/
+**/.vite/
+*.local
+
+# Study scratch output (game-study specs & tickets live here; keep local)
+.scratch/
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+
+# Logs & editor/OS noise
+*.log
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/

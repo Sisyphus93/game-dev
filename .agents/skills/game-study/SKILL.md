@@ -15,7 +15,7 @@ description: >-
 Runs a comparative study of the target game against reference games (local repos, builds, or comparable shipped titles in the same genre) and turns the findings into a verified spec and numbered implementation tickets.
 
 **Inputs:**
-- **Reference games:** user-provided directory/repos, or named shipped comparables in the target genre.
+- **Reference games:** the repo's default corpus at `reference-games/` in the repo root (see `reference-games/README.md` for the manifest of what's in there), or user-provided directory/repos, or named shipped comparables in the target genre.
 - **Output:** `.scratch/<slug>/spec.md` and numbered `.scratch/<slug>/issues/NN-<short-name>.md` files with `Status:` lines, following the target repo's `AGENTS.md` (or the user's preferred docs path).
 
 ## Steps
@@ -25,7 +25,7 @@ Runs a comparative study of the target game against reference games (local repos
    *Done when:* the target domain(s), sub-topic(s), genre lens (if any), and `<slug>` are named and the matching file(s) are loaded.
 
 2. **Survey every reference game for the scoped domain.**
-   Inspect actual source files, constants, configs, and assets (or documented mechanics if no source is available) for each checklist item in the loaded reference file(s). Capture concrete numbers, state rules, and failure modes to avoid.
+   Start from the `reference-games/README.md` manifest to pick the relevant games, then inspect actual source files, constants, configs, and assets (or documented mechanics if no source is available) for each checklist item in the loaded reference file(s). Capture concrete numbers, state rules, and failure modes to avoid.
    *Done when:* every reference game has concrete evidence for each sub-topic in scope (no guesses or placeholders).
 
 3. **Baseline the target game.**
