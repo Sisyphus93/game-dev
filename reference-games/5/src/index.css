@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --font-print: "Sorts Mill Goudy", "Goudy Old Style", Georgia, serif;
+  --font-shop: "Cabin Variable", "Gill Sans", "Gill Sans MT", Calibri, sans-serif;
+  --color-bone: #efe8da;
+  --color-ash: #b9b1a2;
+  --color-soot: #0d0c0b;
+  --color-celadon: #a9cdb7;
+  --color-kiln: #ff9152;
+  --color-cobalt: #8ba6f2;
+}
+
+html, body, #root { height: 100%; }
+body { margin: 0; background: var(--color-soot); color: var(--color-bone); font-family: var(--font-shop); overflow: hidden; overscroll-behavior: none; -webkit-tap-highlight-color: transparent; }
+canvas { display: block; }
+
+.lift { text-shadow: 0 1px 2px rgb(0 0 0 / 0.75), 0 0 14px rgb(0 0 0 / 0.55); }
+.lift svg, svg.lift { filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.8)); }
+
+/* menu rows: a witness cone stands beside the one you are on, and slumps when you press it */
+.row { display: flex; align-items: center; gap: 0.85rem; min-height: 2.9rem; width: 100%; text-align: left; font-family: var(--font-print); font-size: 1.62rem; line-height: 1.1; color: var(--color-ash); cursor: pointer; transition: color 160ms steps(3); }
+.row .cone { width: 0.9rem; height: 1.5rem; flex: none; opacity: 0.35; transition: opacity 160ms steps(3); }
+.row:hover, .row:focus-visible { color: var(--color-bone); }
+.row:hover .cone, .row:focus-visible .cone { opacity: 1; }
+.row:focus-visible, .tap:focus-visible, .field input:focus-visible, .field select:focus-visible { outline: 2px solid var(--color-celadon); outline-offset: 4px; border-radius: 3px; }
+.row .up { transition: opacity 90ms steps(2); }
+.row .down { opacity: 0; transition: opacity 90ms steps(2); }
+.row:active .up { opacity: 0; }
+.row:active .down { opacity: 1; }
+
+.field { display: grid; grid-template-columns: 1fr minmax(8rem, 11rem); align-items: center; gap: 1rem; min-height: 2.75rem; font-size: 1rem; color: var(--color-bone); }
+.field input[type="range"] { appearance: none; width: 100%; height: 1.75rem; background: transparent; cursor: pointer; }
+.field input[type="range"]::-webkit-slider-runnable-track { height: 2px; background: rgb(239 232 218 / 0.4); }
+.field input[type="range"]::-moz-range-track { height: 2px; background: rgb(239 232 218 / 0.4); }
+.field input[type="range"]::-webkit-slider-thumb { appearance: none; width: 0.8rem; height: 1.3rem; margin-top: -0.62rem; background: var(--color-celadon); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.field input[type="range"]::-moz-range-thumb { width: 0.8rem; height: 1.3rem; border: 0; border-radius: 0; background: var(--color-celadon); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.field input[type="checkbox"] { appearance: none; justify-self: end; width: 1.35rem; height: 1.35rem; border: 1.5px solid var(--color-ash); border-radius: 50%; cursor: pointer; display: grid; place-items: center; }
+.field input[type="checkbox"]:checked { border-color: var(--color-celadon); }
+.field input[type="checkbox"]:checked::after { content: ""; width: 0.72rem; height: 0.72rem; border-radius: 50%; background: var(--color-celadon); }
+.field select { appearance: none; width: 100%; background: transparent; border: 0; border-bottom: 1.5px solid rgb(239 232 218 / 0.45); padding: 0.35rem 0; font: inherit; color: var(--color-bone); cursor: pointer; }
+.field select option { background: #1b1917; color: var(--color-bone); }
+
+kbd { font-family: var(--font-shop); font-size: 0.86em; font-weight: 600; padding: 0.08em 0.5em 0.12em; border: 1.5px solid rgb(239 232 218 / 0.62); border-radius: 0.35em; white-space: nowrap; }
+
+/* everything that appears, appears in exposures */
+@keyframes expose { from { opacity: 0; } to { opacity: 1; } }
+.expose { animation: expose 520ms steps(6) both; }
+.expose-late { animation: expose 700ms steps(8) 260ms both; }
+@keyframes wash { 0% { opacity: 1; filter: blur(0); } 100% { opacity: 0; filter: blur(5px); transform: translateY(7px); } }
+.wash { animation: wash 3600ms steps(28) 900ms forwards; }
+@media (prefers-reduced-motion: reduce) { .expose, .expose-late { animation-duration: 1ms; animation-delay: 0ms; } .wash { animation-timing-function: linear; } }
