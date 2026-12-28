@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@theme {
+  --font-title: "IM Fell English SC", "Cormorant Garamond", Georgia, serif;
+  --font-body: "IM Fell English", Georgia, "Times New Roman", serif;
+  --font-hand: "Caveat", "Segoe Print", "Comic Sans MS", cursive;
+  --font-data: "Space Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #05040a;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* paper tags with a stitched hem */
+.nd-tag {
+  background:
+    radial-gradient(circle at 20% 30%, rgba(150, 110, 60, 0.12), transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(120, 80, 40, 0.16), transparent 45%),
+    #e6d8b8;
+  border-radius: 3px 14px 4px 10px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+  outline: 1.5px dashed rgba(138, 28, 40, 0.65);
+  outline-offset: -6px;
+}
+
+.nd-btn {
+  border-radius: 4px 14px 5px 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55);
+  outline: 1.5px dashed rgba(60, 20, 20, 0.45);
+  outline-offset: -5px;
+  cursor: pointer;
+}
+
+/* stop-motion timing: UI animates on stepped frames too */
+.nd-flame {
+  animation: nd-flame 0.5s steps(6) infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+}
+.nd-gutter {
+  animation: nd-gutter 0.7s steps(5) infinite;
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+}
+@keyframes nd-flame {
+  0%,
+  100% {
+    transform: scale(1, 1) rotate(0deg);
+  }
+  33% {
+    transform: scale(0.92, 1.1) rotate(-3deg);
+  }
+  66% {
+    transform: scale(1.06, 0.93) rotate(3deg);
+  }
+}
+@keyframes nd-gutter {
+  0%,
+  100% {
+    transform: scale(1, 1);
+    opacity: 1;
+  }
+  40% {
+    transform: scale(0.6, 0.5);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(0.85, 1.05);
+  }
+}
+
+.nd-banner {
+  animation: nd-banner 4s ease both;
+}
+@keyframes nd-banner {
+  0% {
+    opacity: 0;
+    letter-spacing: 0.2em;
+  }
+  15% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.nd-sub {
+  animation: nd-sub 0.45s steps(5) both;
+}
+@keyframes nd-sub {
+  from {
+    opacity: 0;
+    margin-bottom: -10px;
+  }
+  to {
+    opacity: 1;
+    margin-bottom: 0;
+  }
+}
+
+.nd-fadein {
+  animation: nd-fade 1.2s ease both;
+}
+@keyframes nd-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.nd-title {
+  text-shadow:
+    0 0 40px rgba(255, 140, 60, 0.18),
+    0 6px 0 rgba(60, 10, 18, 0.9),
+    0 10px 30px rgba(0, 0, 0, 0.9);
+  animation: nd-boil 1.2s steps(4) infinite;
+}
+.nd-jitter {
+  animation: nd-boil 0.35s steps(3) infinite;
+}
+@keyframes nd-boil {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(0.6px, -0.4px) rotate(-0.15deg);
+  }
+  50% {
+    transform: translate(-0.5px, 0.5px) rotate(0.12deg);
+  }
+  75% {
+    transform: translate(0.3px, 0.3px) rotate(-0.08deg);
+  }
+}
+
+.nd-bar-top {
+  animation: nd-bar-t 0.8s ease both;
+}
+.nd-bar-bot {
+  animation: nd-bar-b 0.8s ease both;
+}
+@keyframes nd-bar-t {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes nd-bar-b {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
